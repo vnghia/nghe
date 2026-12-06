@@ -92,7 +92,7 @@ rspotify = { version = "0.16.0", default-features = false, features = [
   "client-reqwest",
   "reqwest-rustls-tls",
 ] }
-rustfs-mimalloc = { version = "0.7.0" }
+rustfs-mimalloc = { version = "0.8.0" }
 tokio = { version = "1.45.1", features = [
   "fs",
   "macros",
