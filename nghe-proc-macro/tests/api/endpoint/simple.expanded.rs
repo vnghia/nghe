@@ -16,11 +16,11 @@ pub struct Request {
 #[automatically_derived]
 impl ::core::fmt::Debug for Request {
     #[inline]
+    #[rustc_trivial_field_reads]
     fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
         ::core::fmt::Formatter::debug_struct_field1_finish(
             f,
-            "Request",
-            "token",
+            "Request token",
             &&self.token,
         )
     }
@@ -44,13 +44,12 @@ pub struct AuthFormRequest<'auth_u, 'auth_c, 'auth_s, 'auth_p> {
 impl<'auth_u, 'auth_c, 'auth_s, 'auth_p> ::core::fmt::Debug
 for AuthFormRequest<'auth_u, 'auth_c, 'auth_s, 'auth_p> {
     #[inline]
+    #[rustc_trivial_field_reads]
     fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
         ::core::fmt::Formatter::debug_struct_field2_finish(
             f,
-            "AuthFormRequest",
-            "token",
+            "AuthFormRequest token auth",
             &self.token,
-            "auth",
             &&self.auth,
         )
     }
