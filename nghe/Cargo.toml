@@ -76,7 +76,7 @@ ffmpeg-next = { version = "9.0.0", default-features = false, features = [
   "filter",
   "format",
 ] }
-figment = { version = "0.10.19", features = ["env"] }
+figment = { version = "0.11.0", features = ["env"] }
 futures-lite = { version = "2.6.0" }
 image = { version = "0.25.6", default-features = false, features = [
   "jpeg",
