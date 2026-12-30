@@ -66,7 +66,12 @@ impl<'a> TryFrom<&'a BinaryFrame<'_>> for Lyric<'a> {
     type Error = Error;
 
     fn try_from(frame: &'a BinaryFrame<'_>) -> Result<Self, Error> {
-        let frame = SynchronizedTextFrame::parse(&frame.data, frame.flags())?;
+        let frame = SynchronizedTextFrame::parse(
+            &frame.data,
+            lofty::config::ParsingMode::default(),
+            frame.flags(),
+        )
+        .map_err(lofty::error::TagParseError::from)?;
         Ok(Self {
             description: frame.description.map(Cow::Owned),
             language: str::from_utf8(&frame.language)?.parse().map_err(error::Kind::from)?,
