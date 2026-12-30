@@ -259,6 +259,7 @@ pub enum Kind {
 #[from_owned(time::error::Parse)]
 #[from_owned(lofty::error::FileParseError)]
 #[from_owned(lofty::error::TagParseError)]
+#[from_owned(lrc::LyricsError)]
 #[from_owned(reqwest::header::ToStrError)]
 #[from_owned(typed_path::StripPrefixError)]
 #[from_owned(tokio::task::JoinError)]

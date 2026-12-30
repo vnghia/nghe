@@ -48,17 +48,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "alrc"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16ced0c26d68ce42dccdf12adf9c8fb12053a71f982d71c2bc4b0a767e0eb0fb"
-dependencies = [
- "lazy_static",
- "nom",
- "regex",
-]
-
-[[package]]
 name = "android_system_properties"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1629,6 +1618,18 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "educe"
+version = "0.7.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e451fac8dd8dece16234604bf1efce6e90fddd8ab6ad4d66eec0eca5160959dd"
+dependencies = [
+ "enum-ordinalize",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.12",
+]
+
+[[package]]
+name = "educe"
 version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a00371d2607edea062396ef1ce6ade65c8e915ac7a1277daa198208420f682c6"
@@ -2748,6 +2749,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "lrc"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d23c0aab8e497a06ccee29d1ccbc9de7dea3b7236d4dc558b9f9b45a43312f4"
+dependencies = [
+ "educe 0.7.6",
+ "regex",
+ "unicase",
+]
+
+[[package]]
 name = "lru"
 version = "0.18.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2922,7 +2934,6 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 name = "nghe"
 version = "0.16.2"
 dependencies = [
- "alrc",
  "async-walkdir",
  "atomic-write-file",
  "aws-config",
@@ -2940,7 +2951,7 @@ dependencies = [
  "diesel-async",
  "diesel_full_text_search",
  "diesel_migrations",
- "educe",
+ "educe 0.8.2",
  "fake",
  "faster-hex",
  "ffmpeg-next",
@@ -2954,6 +2965,7 @@ dependencies = [
  "libaes",
  "lofty",
  "loole",
+ "lrc",
  "nghe-api",
  "nghe-proc-macro",
  "o2o",
@@ -4372,7 +4384,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -4783,6 +4795,12 @@ checksum = "e1b88fcfe09e89d3866a5c11019378088af2d24c3fbd4f0543f96b479ec90697"
 dependencies = [
  "version_check",
 ]
+
+[[package]]
+name = "unicase"
+version = "2.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "357cc3acc6a036009fd6c973ed009037c732d60d0b4f6c673e9041497482a28f"
 
 [[package]]
 name = "unicode-bidi"
