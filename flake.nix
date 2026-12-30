@@ -179,6 +179,8 @@
                   (hostPkgs.aws-lc.override {
                     rust-bindgen = rustBindgen;
 
+                    enableTests = false;
+
                     symbolPrefix = null;
                     useSharedLibraries = !withStatic;
                     withRustBindings = true;
@@ -186,7 +188,6 @@
                     (
                       finalAttrs: previousAttrs: {
                         cmakeFlags = previousAttrs.cmakeFlags ++ [
-                          (lib.cmakeBool "BUILD_TOOL" false)
                           (lib.cmakeBool "ENABLE_DIST_PKG" false)
                         ];
                         doInstallCheck = false;
