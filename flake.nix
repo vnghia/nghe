@@ -175,8 +175,8 @@
                     );
               }
               // lib.optionalAttrs (!hostStdenv.hostPlatform.isBSD) {
-                aws-lc = (
-                  hostPkgs.aws-lc.override {
+                aws-lc =
+                  (hostPkgs.aws-lc.override {
                     rust-bindgen = rustBindgen;
 
                     enableTests = false;
@@ -185,8 +185,12 @@
                     useSharedLibraries = !withStatic;
                     withRustBindings = true;
                     withOpenSSLShim = true;
-                  }
-                );
+                  }).overrideAttrs
+                    (
+                      finalAttrs: previousAttrs: {
+                        postPatch = null;
+                      }
+                    );
               };
 
               check = hostLib.optionalAttrs canExecute {
