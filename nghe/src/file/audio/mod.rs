@@ -14,8 +14,6 @@ use std::io::Cursor;
 
 pub use artist::{Artist, Artists};
 pub use date::Date;
-use diesel::sql_types::Text;
-use diesel::{AsExpression, FromSqlRow};
 use extract::{Metadata as _, Property as _};
 pub use genre::Genres;
 pub use information::Information;
@@ -45,11 +43,10 @@ use crate::{Error, config};
     EnumString,
     IntoStaticStr,
     strum::Display,
-    AsExpression,
-    FromSqlRow,
     o2o,
+    diesel::types::Enum,
 )]
-#[diesel(sql_type = Text)]
+#[diesel(sql_type = diesel::sql_types::Text, rename_all = "lowercase")]
 #[strum(serialize_all = "lowercase")]
 #[owned_into(format::Transcode)]
 #[cfg_attr(test, derive(fake::Dummy, strum::AsRefStr))]

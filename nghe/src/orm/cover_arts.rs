@@ -1,12 +1,7 @@
 use std::borrow::Cow;
 use std::num::NonZero;
-use std::str::FromStr;
 
-use diesel::deserialize::{self, FromSql};
-use diesel::pg::PgValue;
 use diesel::prelude::*;
-use diesel::serialize::{self, Output, ToSql};
-use diesel::sql_types::Text;
 use o2o::o2o;
 
 use crate::file::{self, image};
@@ -63,17 +58,5 @@ mod upsert {
                 .await
                 .map_err(Error::from)
         }
-    }
-}
-
-impl ToSql<Text, super::Type> for image::Format {
-    fn to_sql<'b>(&'b self, out: &mut Output<'b, '_, super::Type>) -> serialize::Result {
-        <str as ToSql<Text, super::Type>>::to_sql(self.into(), out)
-    }
-}
-
-impl FromSql<Text, super::Type> for image::Format {
-    fn from_sql(bytes: PgValue) -> deserialize::Result<Self> {
-        Ok(image::Format::from_str(core::str::from_utf8(bytes.as_bytes())?)?)
     }
 }

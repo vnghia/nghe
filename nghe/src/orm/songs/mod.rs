@@ -1,18 +1,12 @@
 use std::borrow::Cow;
-use std::str::FromStr;
 
-use diesel::deserialize::{self, FromSql};
 use diesel::dsl::sql;
 use diesel::expression::SqlLiteral;
-use diesel::pg::PgValue;
 use diesel::prelude::*;
-use diesel::serialize::{self, Output, ToSql};
 use diesel::sql_types;
-use diesel::sql_types::Text;
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-use crate::file::audio;
 pub use crate::schema::songs::{self, *};
 
 pub mod date;
@@ -135,18 +129,6 @@ mod upsert {
     }
 
     impl crate::orm::upsert::Upsert for Upsert<'_> {}
-}
-
-impl ToSql<Text, super::Type> for audio::Format {
-    fn to_sql<'b>(&'b self, out: &mut Output<'b, '_, super::Type>) -> serialize::Result {
-        <str as ToSql<Text, super::Type>>::to_sql(self.into(), out)
-    }
-}
-
-impl FromSql<Text, super::Type> for audio::Format {
-    fn from_sql(bytes: PgValue) -> deserialize::Result<Self> {
-        Ok(audio::Format::from_str(core::str::from_utf8(bytes.as_bytes())?)?)
-    }
 }
 
 #[cfg(test)]

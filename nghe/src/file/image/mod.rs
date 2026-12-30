@@ -2,10 +2,7 @@ mod resize;
 
 use std::borrow::Cow;
 
-use diesel::sql_types::Text;
-use diesel::{
-    AsExpression, ExpressionMethods, FromSqlRow, OptionalExtension, QueryDsl, SelectableHelper,
-};
+use diesel::{ExpressionMethods, OptionalExtension, QueryDsl, SelectableHelper};
 use diesel_async::RunQueryDsl;
 use educe::Educe;
 use lofty::picture::{MimeType, Picture as LoftyPicture};
@@ -33,11 +30,10 @@ use crate::{Error, config, error, filesystem};
     Ord,
     EnumString,
     IntoStaticStr,
-    AsExpression,
-    FromSqlRow,
     o2o,
+    diesel::types::Enum,
 )]
-#[diesel(sql_type = Text)]
+#[diesel(sql_type = diesel::sql_types::Text, rename_all = "lowercase")]
 #[strum(serialize_all = "lowercase")]
 #[owned_into(image::ImageFormat)]
 #[cfg_attr(test, derive(fake::Dummy, strum::EnumIter))]
