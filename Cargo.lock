@@ -49,14 +49,9 @@ dependencies = [
 
 [[package]]
 name = "alrc"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16ced0c26d68ce42dccdf12adf9c8fb12053a71f982d71c2bc4b0a767e0eb0fb"
-dependencies = [
- "lazy_static",
- "nom",
- "regex",
-]
+checksum = "f52a295a50ae07b54eaaa5feb9da0d86e7cfb434de30e58df238eef711580fc7"
 
 [[package]]
 name = "android_system_properties"
