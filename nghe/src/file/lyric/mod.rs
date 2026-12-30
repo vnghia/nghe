@@ -1,7 +1,6 @@
 use core::str;
 use std::borrow::Cow;
 
-use alrc::AdvancedLrc;
 use diesel::{ExpressionMethods, OptionalExtension};
 use diesel_async::RunQueryDsl;
 use futures_lite::{StreamExt as _, stream};
@@ -94,24 +93,21 @@ impl<'a> Lyric<'a> {
     }
 
     pub fn from_sync_text(content: &str) -> Result<Self, Error> {
-        let lrc = AdvancedLrc::parse(content).map_err(error::Kind::InvalidLyricsLrcFormat)?;
+        let lrc = ::lrc::Lyrics::from_str(content)?;
         Ok(Self {
-            description: lrc.metadata.get("desc").map(String::from).map(Cow::Owned),
+            description: lrc.metadata.get("desc").map(|tag| tag.text().to_owned().into()),
             language: lrc
                 .metadata
                 .get("lang")
-                .map_or(Ok(Language::Und), |language| language.parse())
+                .map_or(Ok(Language::Und), |tag| tag.text().parse())
                 .map_err(error::Kind::from)?,
             lines: lrc
-                .lines
-                .into_iter()
-                .map(|line| {
-                    let minutes: u32 = line.time.minutes.into();
-                    let seconds: u32 = line.time.seconds.into();
-                    let milliseconds: u32 = line.time.millis.unwrap_or_default().into();
-                    (minutes * 60 * 1000 + seconds * 1000 + milliseconds * 10, line.text)
+                .get_timed_lines()
+                .iter()
+                .map(|(time, text)| -> Result<(u32, String), Error> {
+                    Ok((time.get_timestamp().try_into()?, text.to_string()))
                 })
-                .collect(),
+                .try_collect()?,
         })
     }
 
