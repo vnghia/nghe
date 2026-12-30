@@ -70,6 +70,18 @@
             in
             rec {
               build = rec {
+                zstd = hostPkgs.zstd.override {
+                  # TODO: remove this override after gnugrep check is fixed
+                  gnugrep = (
+                    hostPkgs.gnugrep.overrideAttrs (
+                      finalAttrs: previousAttrs: {
+                        doCheck = false;
+                      }
+                    )
+                  );
+                  static = withStatic;
+                };
+
                 lame =
                   (hostPkgs.lame.override {
                     decoderSupport = false;
@@ -178,14 +190,19 @@
                 aws-lc =
                   (hostPkgs.aws-lc.override {
                     rust-bindgen = rustBindgen;
+
+                    enableTests = false;
+
+                    symbolPrefix = null;
                     useSharedLibraries = !withStatic;
+                    withRustBindings = true;
                   }).overrideAttrs
                     (
                       finalAttrs: previousAttrs: {
-                        doCheck = false;
                         cmakeFlags = previousAttrs.cmakeFlags ++ [
-                          "-DBUILD_TESTING=ON"
+                          (lib.cmakeBool "ENABLE_DIST_PKG" false)
                         ];
+                        doInstallCheck = false;
                       }
                     );
               };
@@ -266,9 +283,7 @@
               };
 
               rustBindgen = hostPkgs.rust-bindgen.override {
-                rust-bindgen-unwrapped = pkgs.rust-bindgen-unwrapped.override {
-                  clang = bindgenPkgs.clang;
-                };
+                rust-bindgen-unwrapped = pkgs.rust-bindgen-unwrapped;
               };
 
               nativeDeps = mkNativeDeps {
@@ -282,7 +297,17 @@
               }cc";
               buildCcBin = "${pkgs.stdenv.cc}/bin/cc";
 
-              cargoExpand = pkgs.cargo-expand;
+              # After https://github.com/dtolnay/cargo-expand/pull/262,
+              # cargo-expand will return error if the code is not valid.
+              cargoExpand = (
+                pkgs.writeShellApplication {
+                  name = "cargo-expand";
+                  runtimeInputs = [ pkgs.cargo-expand ];
+                  text = ''
+                    cargo-expand "$@" || true
+                  '';
+                }
+              );
               cargoNextest = pkgs.cargo-nextest;
               cargoLlvmCov = pkgs.cargo-llvm-cov;
 

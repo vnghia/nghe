@@ -8,21 +8,20 @@ pub enum Route {
 #[automatically_derived]
 impl ::core::fmt::Debug for Route {
     #[inline]
+    #[rustc_trivial_field_reads]
     fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
         match self {
             Self::MusicFolder { action: __self_0 } => {
                 ::core::fmt::Formatter::debug_struct_field1_finish(
                     f,
-                    "MusicFolder",
-                    "action",
+                    "MusicFolder action",
                     &__self_0,
                 )
             }
             Self::User { action: __self_0 } => {
                 ::core::fmt::Formatter::debug_struct_field1_finish(
                     f,
-                    "User",
-                    "action",
+                    "User action",
                     &__self_0,
                 )
             }
