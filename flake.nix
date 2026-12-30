@@ -70,6 +70,18 @@
             in
             rec {
               build = rec {
+                zstd = hostPkgs.zstd.override {
+                  # TODO: remove this override after gnugrep check is fixed
+                  gnugrep = (
+                    hostPkgs.gnugrep.overrideAttrs (
+                      finalAttrs: previousAttrs: {
+                        doCheck = false;
+                      }
+                    )
+                  );
+                  static = withStatic;
+                };
+
                 lame =
                   (hostPkgs.lame.override {
                     decoderSupport = false;
