@@ -62,14 +62,14 @@ axum = { version = "0.8.4", default-features = false, features = [
   "tokio",
 ] }
 axum-extra = { version = "0.12.0", features = ["typed-header"] }
-diesel = { version = "2.3.6", features = ["time", "uuid"] }
-diesel-async = { version = "0.9.0", features = [
+diesel = { version = "2.4.0", features = ["time", "uuid"] }
+diesel-async = { version = "0.10.0", features = [
   "postgres",
   "deadpool",
   "async-connection-wrapper",
 ] }
-diesel_full_text_search = { version = "2.3.0", default-features = false }
-diesel_migrations = { version = "2.3.1", features = ["postgres"] }
+diesel_full_text_search = { version = "2.3.1", default-features = false }
+diesel_migrations = { version = "2.4.0", features = ["postgres"] }
 ffmpeg-next = { version = "9.0.0", default-features = false, features = [
   "codec",
   "filter",
