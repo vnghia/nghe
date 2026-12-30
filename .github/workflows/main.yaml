@@ -186,6 +186,58 @@ jobs:
           report_type: "test_results"
           fail_ci_if_error: true
 
+  build-freebsd:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - target: x86_64-unknown-freebsd
+            runs-on: ubuntu-latest
+
+    runs-on: ${{ matrix.platform.runs-on }}
+    if: "!contains(github.event.head_commit.message, 'chore(main): release')"
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install yq
+        uses: ./.github/actions/install-yq
+
+      - name: Extract build information
+        id: build
+        uses: ./.github/actions/extract-build-information
+        with:
+          target: ${{ matrix.platform.target }}
+          profile: ${{ github.event.inputs.release-tag && 'release' || github.event.inputs.build-profile }}
+
+      - name: Setup rust
+        uses: ./.github/actions/setup-rust
+        with:
+          cache-key: ${{ matrix.platform.target }}-${{ steps.build.outputs.profile }}
+
+      - name: Setup nix
+        uses: ./.github/actions/setup-nix
+        with:
+          cache-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          dev-shell: freebsd
+          skip-push: ${{ steps.build.outputs.profile == 'release' }}
+
+      - name: Build ${{ steps.build.outputs.profile }}
+        if: ${{ steps.build.outputs.profile != 'release' }}
+        run: nix develop -i .#freebsd --command cargo build --locked --profile ${{ steps.build.outputs.profile }} --package nghe
+      - name: Build ${{ steps.build.outputs.profile }}
+        if: ${{ steps.build.outputs.profile == 'release' }}
+        run: |
+          nix build .#freebsd -L
+          mkdir -p ${{ github.workspace }}/target/${{ matrix.platform.target }}/${{ steps.build.outputs.output-dir }}
+          cp result/bin/nghe ${{ github.workspace }}/target/${{ matrix.platform.target }}/${{ steps.build.outputs.output-dir }}/nghe
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.docker-arch }}-freebsd
+          path: ${{ github.workspace }}/target/${{ matrix.platform.target }}/${{ steps.build.outputs.output-dir }}/nghe
+          retention-days: 1
+
   build-coverage:
     strategy:
       fail-fast: false
@@ -321,7 +373,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event.inputs.release-tag }}
 
-    needs: [build-linux, build-macos]
+    needs: [build-linux, build-macos, build-freebsd]
 
     permissions:
       contents: write
@@ -342,5 +394,6 @@ jobs:
             artifact/amd64-musl.zip \
             artifact/arm64-gnu.zip \
             artifact/arm64-musl.zip \
-            artifact/arm64-darwin.zip
+            artifact/arm64-darwin.zip \
+            artifact/amd64-freebsd.zip
           gh release edit ${{ github.event.inputs.release-tag }} --draft=false
