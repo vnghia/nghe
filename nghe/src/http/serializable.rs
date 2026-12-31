@@ -42,7 +42,7 @@ impl IntoResponse for ErrorResponse {
 
         match self.ty {
             request::Type::Form => {
-                (self.error.status_code, axum::Json(ErrorSubsonicResponse::new(error)))
+                (axum::http::StatusCode::OK, axum::Json(ErrorSubsonicResponse::new(error)))
                     .into_response()
             }
             request::Type::Json => (self.error.status_code, axum::Json(error)).into_response(),
