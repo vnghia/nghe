@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.16.3](https://github.com/vnghia/nghe/compare/v0.16.2...v0.16.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **backend/filesystem:** use stream for scan directory ([#1215](https://github.com/vnghia/nghe/issues/1215)) ([5560372](https://github.com/vnghia/nghe/commit/556037219dcfef5d89587d193db9e3603c8d666a))
+* **ci:** disable freebsd build ([#1280](https://github.com/vnghia/nghe/issues/1280)) ([a8d197c](https://github.com/vnghia/nghe/commit/a8d197c634a9c145357cf8746e3305ad33e73bea))
+* **deps:** update rust crate aws-smithy-types-convert to 0.62.0 ([#1241](https://github.com/vnghia/nghe/issues/1241)) ([7a9d55e](https://github.com/vnghia/nghe/commit/7a9d55ed17b33d2a146a12f3afd77f959c84d869))
+* **deps:** update rust crate diesel to 2.4.0 ([#1284](https://github.com/vnghia/nghe/issues/1284)) ([3c4d552](https://github.com/vnghia/nghe/commit/3c4d552519d90ee8eea9dbf0537551f37b4634c2))
+* **deps:** update rust crate figment to 0.11.0 ([#1276](https://github.com/vnghia/nghe/issues/1276)) ([9e076dc](https://github.com/vnghia/nghe/commit/9e076dceadc8c2865b163107f56e3a485e5fb5cd))
+* **deps:** update rust crate itertools to 0.16.0 ([#1261](https://github.com/vnghia/nghe/issues/1261)) ([fb9159a](https://github.com/vnghia/nghe/commit/fb9159a999feba5b95d152c4ff5b4f845dfe4973))
+* **deps:** update rust crate lofty to 0.26.0 ([#1251](https://github.com/vnghia/nghe/issues/1251)) ([926a9b8](https://github.com/vnghia/nghe/commit/926a9b839a8407f51128aa8c481d7e66c95c1e91))
+* **deps:** update rust crate rustfs-mimalloc to 0.8.0 ([#1252](https://github.com/vnghia/nghe/issues/1252)) ([9d8f5f6](https://github.com/vnghia/nghe/commit/9d8f5f6a275533965080c5c5aebf8bb96b33d3e4))
+
 ## [0.16.2](https://github.com/vnghia/nghe/compare/v0.16.1...v0.16.2) (2026-10-30)
 
 
